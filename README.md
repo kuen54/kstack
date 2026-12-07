@@ -29,9 +29,20 @@ kstack/
 3. **只认一手事实与实证**：区分事实、推断与假设；数据必带口径；凡是能自己跑通的验证绝不交给人；重要交付做独立视角对抗复审。
 4. **反 AI 塑料感，守硬边界**：结论先行、简洁直接、消灭翻译腔与黑话；视觉去装饰与冗余标签；非 Git 独立交付物改版保留旧版、Git 仓库原位修改并保护未提交改动；严守操作安全与数据隔离。
 
-## 安装与触发
+## 安装、更新与触发
 
-按所用客户端安装到对应全局 `skills/kstack` 目录：
+### 方式一：通过 `skills` CLI 安装与统一更新（推荐）
+
+```bash
+# 全局安装（支持 Antigravity / Claude Code / Codex / Cursor）
+npx skills add kuen54/kstack -g
+
+# 后续与其他 skills 统一检查并更新
+npx skills check
+npx skills update
+```
+
+### 方式二：通过 `git clone` 安装与更新
 
 ```bash
 # Antigravity / Codex（通用 .agents 规范）
@@ -39,7 +50,12 @@ git clone https://github.com/kuen54/kstack.git ~/.agents/skills/kstack
 
 # Claude Code（创建目录并软链）
 mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/kstack ~/.claude/skills/kstack
+
+# 更新
+git -C ~/.agents/skills/kstack pull --ff-only
 ```
+
+> `kstack` 不在运行时静默联网自更新，保持 0 网络延迟与离线可用；更新统一交由 `npx skills update` 或 `git pull --ff-only` 完成。
 
 不同客户端的手动触发方式（日常未显式点名时零打扰；加载后按场景自动路由并可组合读取 `references/` 下的专项剧本）：
 
